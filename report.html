@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exam Report | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .report-wrapper { max-width: 900px; margin: 4rem auto; padding: 3rem; background: var(--card-bg); border-radius: 24px; border: 1px solid var(--glass-border); }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; border: 10px solid var(--primary); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 900; margin: 2rem auto; position: relative; }
+        .score-circle::after { content: 'Total Score'; position: absolute; bottom: -30px; font-size: 0.8rem; color: var(--text-muted); font-weight: 400; }
+        .analysis-item { display: flex; justify-content: space-between; padding: 1rem 0; border-bottom: 1px solid var(--glass-border); }
+    </style>
+</head>
+<body>
+    <div class="bg-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+    
+    <div class="report-wrapper">
+        <header style="text-align: center; margin-bottom: 3rem;">
+            <h1>Detailed Performance Report</h1>
+            <p style="color: var(--text-muted);">Intro to JavaScript - 15th March 2026</p>
+        </header>
+
+        <div class="score-circle">85%</div>
+
+        <div style="margin-top: 5rem;">
+            <h3>Sub-Category Analysis</h3>
+            <div class="analysis-item">
+                <span>Variables & Scope</span>
+                <span style="color: var(--accent); font-weight: 800;">100%</span>
+            </div>
+            <div class="analysis-item">
+                <span>Asynchronous Programming</span>
+                <span style="color: #ef4444; font-weight: 800;">60%</span>
+            </div>
+            <div class="analysis-item">
+                <span>DOM Manipulation</span>
+                <span style="color: var(--accent); font-weight: 800;">90%</span>
+            </div>
+        </div>
+
+        <div style="margin-top: 4rem; text-align: center;">
+            <a href="results.html" class="btn btn-primary">Back to Results</a>
+            <button class="btn" style="border: 1px solid var(--glass-border); margin-left:1rem;" onclick="window.print()">Download PDF</button>
+        </div>
+    </div>
+    <script src="theme.js"></script>
+</body>
+</html>

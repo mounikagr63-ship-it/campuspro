@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .profile-header { display: flex; align-items: center; gap: 2rem; margin-bottom: 3rem; padding-bottom: 3rem; border-bottom: 1px solid var(--border); }
+        .user-avatar { width: 100px; height: 100px; border-radius: 30px; background: linear-gradient(135deg, var(--primary), #818cf8); display: flex; align-items: center; justify-content: center; font-size: 2.5rem; font-weight: 800; color: white; position: relative; overflow: hidden; cursor: pointer; }
+        .user-avatar input { position: absolute; opacity: 0; cursor: pointer; height: 100%; width: 100%; }
+        
+        .tab-nav { display: flex; gap: 2rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); }
+        .tab-btn { padding: 1rem 0; color: var(--text-muted); font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent; transition: 0.2s; background: none; border: none; font-family: inherit; font-size: 0.95rem; }
+        .tab-btn.active { color: var(--primary); border-color: var(--primary); }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.4s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .edit-input { width: 100%; padding: 1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-family: inherit; font-size: 1rem; outline: none; transition: 0.2s; }
+        .edit-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+        
+        .notification { position: fixed; top: 2rem; right: 2rem; padding: 1.25rem 2rem; background: var(--bg-card); border-radius: 16px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.1); display: none; z-index: 1000; animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideIn { from { opacity: 0; transform: translateX(50px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+    <div id="statusNotification" class="notification">
+        <strong style="color: var(--primary); display: block; margin-bottom: 0.25rem;">System Message</strong>
+        <span id="notifText">Operation successful</span>
+    </div>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Student Identity</h1><p class="text-muted">Manage your personal credentials and session preferences.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <div class="card">
+                <div class="profile-header">
+                    <div class="user-avatar" id="avatarPreview"><span id="userInitial">G</span><input type="file" id="photoUpload" accept="image/*"></div>
+                    <div><h2 id="userNameDisplay">Student Name</h2><p class="text-muted" id="userEmailDisplay">student@university.edu</p></div>
+                </div>
+
+                <div class="tab-nav">
+                    <button class="tab-btn active" onclick="switchTab(event, 'basic')">Profile Details</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'securityTab')">Security</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'settingsTab')">Settings</button>
+                </div>
+
+                <!-- PROFILE DETAILS SECTION -->
+                <div id="basic" class="tab-content active">
+                    <form id="profileForm">
+                        <div class="form-group"><label>Institutional Name</label><input type="text" id="editName" class="edit-input" required></div>
+                        <div class="form-group"><label>Digital Identifier (Email)</label><input type="email" id="editEmail" class="edit-input" required></div>
+                        <button type="submit" id="updateBtn" class="btn btn-primary" style="margin-top: 1rem;">Update Profile Data</button>
+                    </form>
+                </div>
+
+                <!-- SECURITY SECTION -->
+                <div id="securityTab" class="tab-content">
+                    <h3>Encryption Settings</h3>
+                    <p class="text-muted" style="margin-bottom: 2rem;">Manage your cryptographic keys and session security tokens.</p>
+                    <div style="background: var(--bg-main); padding: 2rem; border-radius: 16px; border: 1px solid var(--border);">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div><strong>Platform Encryption Key</strong><p class="text-muted" style="font-size: 0.8rem; margin-top: 0.25rem;">Rotate your master key to authorize new exam sessions.</p></div>
+                            <button class="btn" style="background: #fee2e2; color: #991b1b; border-color: #fecaca;" id="resetKeyBtn">Reset Encryption Key</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="settingsTab" class="tab-content">
+                    <h3>Preference Hub</h3>
+                    <div style="margin-top: 1.5rem;"><button class="btn btn-outline" onclick="localStorage.clear(); location.href='index.html'">Deauthorize Session</button></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+    <script>
+        const name = localStorage.getItem('userName') || 'Gayathri S.';
+        const email = localStorage.getItem('userEmail') || 'gayathri@portal.in';
+        
+        // Initial setup
+        document.getElementById('userNameDisplay').textContent = name;
+        document.getElementById('userEmailDisplay').textContent = email;
+        document.getElementById('editName').value = name;
+        document.getElementById('editEmail').value = email;
+        document.getElementById('userInitial').textContent = name.charAt(0).toUpperCase();
+
+        function notify(text) {
+            const notif = document.getElementById('statusNotification');
+            document.getElementById('notifText').textContent = text;
+            notif.style.display = 'block';
+            setTimeout(() => { notif.style.display = 'none'; }, 3000);
+        }
+
+        // UPDATE PROFILE DATA LOGIC
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('updateBtn');
+            const originalText = btn.textContent;
+            
+            btn.textContent = 'Saving...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                const newName = document.getElementById('editName').value;
+                const newEmail = document.getElementById('editEmail').value;
+                
+                localStorage.setItem('userName', newName);
+                localStorage.setItem('userEmail', newEmail);
+                
+                document.getElementById('userNameDisplay').textContent = newName;
+                document.getElementById('userEmailDisplay').textContent = newEmail;
+                document.getElementById('userInitial').textContent = newName.charAt(0).toUpperCase();
+                
+                btn.textContent = originalText;
+                btn.disabled = false;
+                notify('Institutional Profile Data Updated Successfully');
+            }, 800);
+        });
+
+        // RESET ENCRYPTION KEY LOGIC
+        document.getElementById('resetKeyBtn').addEventListener('click', function() {
+            if(confirm('Authorized Reset: Are you sure you want to rotate your institutional encryption keys? This will deauthorize current sessions.')) {
+                this.textContent = 'Resetting...';
+                this.disabled = true;
+                setTimeout(() => {
+                    this.textContent = 'Key Rotated';
+                    this.style.background = '#dcfce7';
+                    this.style.color = '#166534';
+                    this.style.borderColor = '#bbf7d0';
+                    notify('System Encryption Master-Key Reset Successful');
+                }, 1200);
+            }
+        });
+
+        // Photo Upload Logic
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const avatar = document.getElementById('avatarPreview');
+                    avatar.style.backgroundImage = `url(${event.target.result})`;
+                    avatar.style.backgroundSize = 'cover';
+                    document.getElementById('userInitial').style.display = 'none';
+                    localStorage.setItem('userPhoto', event.target.result);
+                    notify('Institutional Identity Photo Cached Successfully');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        const savedPhoto = localStorage.getItem('userPhoto');
+        if (savedPhoto) {
+            const avatar = document.getElementById('avatarPreview');
+            avatar.style.backgroundImage = `url(${savedPhoto})`;
+            avatar.style.backgroundSize = 'cover';
+            document.getElementById('userInitial').style.display = 'none';
+        }
+
+        function switchTab(e, tabId) {
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            e.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>

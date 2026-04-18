@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrator Hub | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .admin-hero { 
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); 
+            padding: 5rem; border-radius: 40px; color: white; margin-bottom: 4rem;
+            position: relative; overflow: hidden; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .admin-identity { display: flex; align-items: center; gap: 3rem; }
+        .admin-avatar-container { position: relative; width: 160px; height: 160px; }
+        .admin-avatar { 
+            width: 100%; height: 100%; border-radius: 50px; 
+            background: rgba(255,255,255,0.05); border: 2px solid var(--primary);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; font-weight: 800; color: var(--primary);
+            box-shadow: 0 0 50px rgba(79, 70, 229, 0.3);
+            backdrop-filter: blur(10px); cursor: pointer; overflow: hidden;
+        }
+        .admin-avatar input { position: absolute; opacity: 0; cursor: pointer; height: 100%; width: 100%; z-index: 2; }
+        
+        .edit-panel { background: var(--bg-card); padding: 3rem; border-radius: 32px; border: 1px solid var(--border); display: none; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .form-input { width: 100%; padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-family: inherit; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem;">
+                <h1 style="font-size: 1.1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 2px;">Administrator Node</h1>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn" onclick="toggleEdit()">Edit Profile</button>
+                    <button id="theme-toggle" class="btn">🌙</button>
+                </div>
+            </header>
+
+            <section class="admin-hero">
+                <div class="admin-identity">
+                    <div class="admin-avatar-container">
+                        <div class="admin-avatar" id="avatarPreview">
+                            <span id="userInitial">A</span>
+                            <input type="file" id="admPhoto" accept="image/*">
+                        </div>
+                    </div>
+                    <div>
+                        <div style="background: rgba(16, 185, 129, 0.1); color: #10b981; padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.7rem; font-weight: 800; display: inline-block; margin-bottom: 1rem;">SYSTEM CONTROLLER</div>
+                        <h1 id="admNameDisplay" style="font-size: 3.5rem; font-weight: 800; margin-bottom: 0.5rem;">Admin Controller</h1>
+                        <p id="admEmailDisplay" style="color: #94a3b8; font-size: 1.2rem;">root@campuspro.institutional</p>
+                    </div>
+                </div>
+            </section>
+
+            <div id="editPanel" class="edit-panel">
+                <h3 style="margin-bottom: 2rem;">Update Node Credentials</h3>
+                <form id="editForm">
+                    <div class="form-group"><label>Controller Name</label><input type="text" id="editName" class="form-input" required></div>
+                    <div class="form-group"><label>Institutional Email</label><input type="email" id="editEmail" class="form-input" required></div>
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" class="btn" onclick="toggleEdit()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="control-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem; margin-top: 3rem;">
+                <div class="card" style="padding: 2.5rem;">
+                    <h3>Permission Matrix</h3>
+                    <div style="margin-top: 1.5rem; display: flex; flex-direction: column; gap: 1rem;">
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;"><span>Lifecycle Access</span><span style="color: #10b981; font-weight: 800;">FULL</span></div>
+                        <div style="display: flex; justify-content: space-between; font-size: 0.9rem;"><span>Data Export</span><span style="color: #10b981; font-weight: 800;">AUTHORIZED</span></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+    <script>
+        const name = localStorage.getItem('userName') || 'Admin Controller';
+        const email = localStorage.getItem('userEmail') || 'root@campuspro.institutional';
+        
+        document.getElementById('admNameDisplay').textContent = name;
+        document.getElementById('admEmailDisplay').textContent = email;
+        document.getElementById('editName').value = name;
+        document.getElementById('editEmail').value = email;
+
+        function toggleEdit() {
+            const panel = document.getElementById('editPanel');
+            panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+        }
+
+        document.getElementById('editForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const newName = document.getElementById('editName').value;
+            const newEmail = document.getElementById('editEmail').value;
+            localStorage.setItem('userName', newName);
+            localStorage.setItem('userEmail', newEmail);
+            location.reload();
+        });
+
+        document.getElementById('admPhoto').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    localStorage.setItem('adminPhoto', event.target.result);
+                    location.reload();
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        const savedPhoto = localStorage.getItem('adminPhoto');
+        if (savedPhoto) {
+            document.getElementById('avatarPreview').style.backgroundImage = `url(${savedPhoto})`;
+            document.getElementById('avatarPreview').style.backgroundSize = 'cover';
+            document.getElementById('userInitial').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

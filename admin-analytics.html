@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Platform Analytics | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .analytics-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+        .chart-card { background: var(--bg-card); padding: 3rem; border-radius: 32px; border: 1px solid var(--border); margin-bottom: 2.5rem; }
+        .rank-item { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--border); }
+        .rank-num { width: 32px; height: 32px; border-radius: 8px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Institutional Analytics</h1><p class="text-muted">Data-driven performance summaries and ranking reports.</p></div>
+                <div style="display: flex; gap: 1rem;">
+                    <button class="btn btn-primary" onclick="alert('Downloading Data-Driven PDF Report...')">Download PDF Summary</button>
+                    <button id="theme-toggle" class="btn">🌙</button>
+                </div>
+            </header>
+
+            <div class="analytics-grid">
+                <div>
+                    <div class="chart-card">
+                        <h3>Monthly Performance Summary</h3>
+                        <div style="height: 300px; display: flex; align-items: flex-end; gap: 1.5rem; margin-top: 3rem;">
+                            <div style="flex: 1; background: var(--primary); height: 60%; border-radius: 8px;"></div>
+                            <div style="flex: 1; background: var(--primary); height: 85%; border-radius: 8px;"></div>
+                            <div style="flex: 1; background: var(--primary); height: 45%; border-radius: 8px;"></div>
+                            <div style="flex: 1; background: var(--primary); height: 95%; border-radius: 8px;"></div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1.5rem; color: var(--text-muted); font-size: 0.8rem; font-weight: 700;">
+                            <span>AUGUST</span><span>SEPTEMBER</span><span>OCTOBER</span><span>NOVEMBER</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-card" style="padding: 2.5rem;">
+                    <h3>Elite Student Ranking</h3>
+                    <div style="margin-top: 2rem;">
+                        <div class="rank-item"><span class="rank-num">1</span><div><strong>Keerthi</strong><p class="text-muted" style="font-size: 0.75rem;">Avg: 94%</p></div></div>
+                        <div class="rank-item"><span class="rank-num">2</span><div><strong>Ramu</strong><p class="text-muted" style="font-size: 0.75rem;">Avg: 88%</p></div></div>
+                        <div class="rank-item" style="border-bottom: none;"><span class="rank-num">3</span><div><strong>Alice Doe</strong><p class="text-muted" style="font-size: 0.75rem;">Avg: 82%</p></div></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

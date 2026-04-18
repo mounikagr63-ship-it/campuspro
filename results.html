@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Results | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .result-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 20px; border: 1px solid var(--border); overflow: hidden; }
+        .result-table th { text-align: left; padding: 1.5rem; background: var(--bg-main); color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .result-table td { padding: 1.5rem; border-bottom: 1px solid var(--border); color: var(--text-main); }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Evaluation History</h1><p class="text-muted">A comprehensive record of your institutional assessments.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <table class="result-table">
+                <thead><tr><th>Assessment Name</th><th>Date</th><th>Score</th><th>Status</th></tr></thead>
+                <tbody>
+                    <tr><td>Advanced Python Logic</td><td>Oct 24, 2026</td><td><strong>94%</strong></td><td>Validated</td></tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

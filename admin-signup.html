@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Registration | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { background: #0f172a; font-family: 'Outfit', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .admin-auth { width: 440px; }
+        
+        .admin-header { text-align: center; margin-bottom: 3rem; }
+        .admin-header h1 { font-size: 2.5rem; font-weight: 800; color: white; letter-spacing: -1px; }
+        .admin-header p { color: #94a3b8; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 2px; margin-top: 1rem; }
+        
+        .admin-card { background: #1e293b; padding: 3.5rem; border-radius: 32px; border: 1px solid #334155; box-shadow: 0 40px 100px rgba(0,0,0,0.5); }
+        
+        .auth-tabs { display: flex; gap: 1rem; margin-bottom: 2.5rem; background: #0f172a; padding: 0.4rem; border-radius: 12px; }
+        .auth-tab { flex: 1; padding: 0.75rem; text-align: center; color: #64748b; font-weight: 700; cursor: pointer; border-radius: 8px; font-size: 0.85rem; transition: 0.2s; }
+        .auth-tab:hover { color: white; }
+        .auth-tab.active { background: #4f46e5; color: white; }
+
+        .form-label { display: block; font-size: 0.75rem; font-weight: 800; color: #818cf8; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+        .form-input { width: 100%; padding: 1.1rem; border-radius: 12px; border: 1px solid #334155; background: #0f172a; color: white; font-family: inherit; transition: 0.2s; outline: none; margin-bottom: 1.5rem; }
+        .form-input:focus { border-color: #4f46e5; box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1); }
+    </style>
+</head>
+<body>
+    <div class="admin-auth">
+        <div class="admin-header">
+            <h1>Campus Pro</h1>
+            <p>Administrative Registration Node</p>
+        </div>
+
+        <div class="admin-card">
+            <div class="auth-tabs">
+                <div class="auth-tab" onclick="location.href='admin-login.html'">Login Access</div>
+                <div class="auth-tab active" onclick="location.href='admin-signup.html'">New Registration</div>
+            </div>
+
+            <form id="adminSignup">
+                <label class="form-label">Full Name</label>
+                <input type="text" id="regName" class="form-input" placeholder="Admin Identity" required>
+
+                <label class="form-label">Administrative Email</label>
+                <input type="email" id="regEmail" class="form-input" placeholder="admin@institutional.hub" required>
+                
+                <label class="form-label">Access Encryption Key</label>
+                <input type="password" id="regPass" class="form-input" placeholder="Create complex key" required>
+
+                <label class="form-label">Re-enter Encryption Key</label>
+                <input type="password" id="regConfirm" class="form-input" placeholder="Verify key" required>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1.25rem; background: #4f46e5;">Initialize Admin Credentials</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('adminSignup').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pass = document.getElementById('regPass').value;
+            const confirm = document.getElementById('regConfirm').value;
+            
+            if (pass !== confirm) {
+                alert('Security Fault: Encryption keys do not match.');
+                return;
+            }
+            
+            localStorage.setItem('userRole', 'admin');
+            localStorage.setItem('userName', document.getElementById('regName').value);
+            localStorage.setItem('userEmail', document.getElementById('regEmail').value);
+            alert('Admin Node Initialized. Redirecting to login...');
+            window.location.href = 'admin-login.html';
+        });
+    </script>
+    <script src="theme.js"></script>
+</body>
+</html>

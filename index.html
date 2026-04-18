@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Pro | Institutional Assessments</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { overflow-x: hidden; }
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: radial-gradient(circle at center, var(--primary-light) 0%, var(--bg-main) 70%); }
+        .hero h1 { font-size: 5.5rem; font-weight: 800; letter-spacing: -3px; margin-bottom: 1.5rem; background: linear-gradient(to right, var(--primary), #c084fc); -webkit-background-clip: text; background-clip: text; color: transparent; }
+        .hero p { font-size: 1.3rem; color: var(--text-muted); max-width: 650px; margin-bottom: 3.5rem; font-weight: 300; line-height: 1.6; }
+        
+        .testimonial-section { padding: 8rem 2rem; background: var(--bg-card); text-align: center; border-top: 1px solid var(--border); }
+        .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 1200px; margin: 5rem auto 0; }
+        .testimonial-card { background: var(--bg-main); padding: 3.5rem; border-radius: 32px; text-align: left; border: 1px solid var(--border); transition: 0.3s; }
+        .testimonial-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .testimonial-card p { font-style: italic; color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2.5rem; line-height: 1.8; }
+        .testimonial-card .author { font-weight: 800; color: var(--text-main); display: block; font-size: 1.2rem; }
+        .testimonial-card .title { color: var(--primary); font-size: 0.9rem; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+
+        .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text-main); }
+        .btn-outline:hover { background: var(--primary-light); }
+        
+        .footer { padding: 6rem; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.9rem; background: var(--bg-main); }
+        
+        .nav-header { position: absolute; top: 0; left: 0; right: 0; padding: 2rem 4rem; display: flex; justify-content: space-between; align-items: center; }
+    </style>
+</head>
+<body>
+    <header class="nav-header">
+        <div class="logo" style="margin-bottom: 0;">Campus Pro</div>
+        <button id="theme-toggle" class="btn">🌙</button>
+    </header>
+
+    <div class="hero">
+        <h1>Scale Your Insight</h1>
+        <p>Campus Pro is the institutional standard for high-performance online assessments and automated pedagogical analytics.</p>
+        <div style="display: flex; gap: 2rem;">
+            <a href="login.html" class="btn btn-primary">Student Entrance</a>
+            <a href="admin-login.html" class="btn btn-outline">Admin Command</a>
+        </div>
+    </div>
+
+    <section class="testimonial-section">
+        <h2 style="font-size: 3.5rem; font-weight: 800;">Trusted by Global Educators</h2>
+        <div class="testimonial-grid">
+            <div class="testimonial-card">
+                <p>"The precision and integrity of Campus Pro assessments have set a new benchmark for our digital curriculum."</p>
+                <span class="author">Dr. Aris Thorne</span>
+                <span class="title">Dean of Engineering, SIT</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"An absolute game-changer for algorithm evaluations. The sandboxed coding environment is seamless and secure."</p>
+                <span class="author">Sarah Jenkins</span>
+                <span class="title">Lead Academic Director</span>
+            </div>
+            <div class="testimonial-card">
+                <p>"Institutional data security is non-negotiable for us. Campus Pro delivers a robust architecture that scales beautifully."</p>
+                <span class="author">Prof. Marcus Vesper</span>
+                <span class="title">Infrastructure Lead, CIT</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer">
+        <p>&copy; 2026 Campus Pro Institutional Platform. Engineered for Performance.</p>
+    </div>
+
+    <script src="theme.js"></script>
+</body>
+</html>

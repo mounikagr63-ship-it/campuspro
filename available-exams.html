@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Sessions | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .exam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 2.5rem; margin-top: 3.5rem; }
+        .exam-card { background: var(--bg-card); padding: 3.5rem; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+        .exam-card:hover { transform: translateY(-8px); border-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Portal Assessments</h1><p class="text-muted">Select an authorized assessment node to begin your evaluation.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <div class="exam-grid">
+                <div class="exam-card">
+                    <h2>Advanced Python & Logic</h2>
+                    <p class="text-muted" style="margin: 1.5rem 0; line-height: 1.6;">Comprehensive evaluation of advanced syntax and asynchronous patterns.</p>
+                    <div style="background: var(--bg-main); padding: 1.5rem; border-radius: 12px; font-weight: 700; color: var(--primary); margin-bottom: 2rem;">20 QUESTIONS // 60 MINS</div>
+                    <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="location.href='exam.html?id=python'">Initialize Session</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

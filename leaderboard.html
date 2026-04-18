@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Standings | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Global Standings</h1><p class="text-muted">High-performance leaderboard across institutional cohorts.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <div class="card">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead style="border-bottom: 1px solid var(--border);">
+                        <tr style="text-align: left; color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase;">
+                            <th style="padding: 1.5rem;">Rank</th><th style="padding: 1.5rem;">Student</th><th style="padding: 1.5rem;">Points</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td style="padding: 1.5rem;"><strong>#1</strong></td><td style="padding: 1.5rem;">Aris Thorne</td><td style="padding: 1.5rem;">2,840</td></tr>
+                        <tr style="background: var(--primary-light);"><td style="padding: 1.5rem;"><strong>#2</strong></td><td style="padding: 1.5rem;">Gayathri S. (You)</td><td style="padding: 1.5rem;">2,710</td></tr>
+                        <tr><td style="padding: 1.5rem;"><strong>#3</strong></td><td style="padding: 1.5rem;">Marcus Vesper</td><td style="padding: 1.5rem;">2,640</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

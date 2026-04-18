@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exams Management | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .exam-table { width: 100%; border-collapse: collapse; background: var(--bg-card); border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-soft); margin-top: 2rem; }
+        .exam-table th { text-align: left; padding: 1.5rem; background: var(--bg-main); color: var(--text-muted); font-size: 0.75rem; font-weight: 800; text-transform: uppercase; }
+        .exam-table td { padding: 1.5rem; border-bottom: 1px solid var(--border); color: var(--text-main); font-size: 0.9rem; }
+        .status-chip { padding: 0.3rem 0.8rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
+        .chip-published { background: #dcfce7; color: #166534; }
+        .chip-draft { background: #f1f5f9; color: #475569; }
+        .action-link { color: var(--primary); text-decoration: none; font-weight: 700; margin-right: 1rem; cursor: pointer; }
+        .action-link.disabled { color: var(--text-muted); cursor: not-allowed; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div>
+                    <h1>Assessment Hub</h1>
+                    <p class="text-muted">Lifecycle management for institutional evaluations.</p>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <button id="theme-toggle" class="btn">🌙</button>
+                    <a href="create-exam.html" class="btn btn-primary">+ Create New Exam</a>
+                </div>
+            </header>
+
+            <table class="exam-table">
+                <thead>
+                    <tr><th>Exam Title</th><th>Timing</th><th>Passing %</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Advanced Python & Logic</strong><p class="text-muted" style="font-size: 0.75rem;">20 Questions</p></td>
+                        <td>60 Mins // Nov 12</td>
+                        <td>40%</td>
+                        <td><span class="status-chip chip-published">PUBLISHED</span></td>
+                        <td><span class="action-link disabled">Edit</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </main>
+    </div>
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

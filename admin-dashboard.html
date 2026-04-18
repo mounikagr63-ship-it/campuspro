@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: var(--bg-card); padding: 2.5rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); cursor: pointer; transition: 0.2s; }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .stat-card .value { font-size: 2.5rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-card .label { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-top: 0.5rem; }
+        
+        .dashboard-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; }
+        .dash-section { background: var(--bg-card); padding: 2.5rem; border-radius: 24px; border: 1px solid var(--border); margin-bottom: 2.5rem; }
+        
+        .list-item { padding: 1.25rem 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+        .list-item:last-child { border-bottom: none; }
+        
+        .tag { padding: 0.25rem 0.75rem; border-radius: 6px; font-size: 0.7rem; font-weight: 800; }
+        .tag-success { background: #dcfce7; color: #166534; }
+        .tag-info { background: #dbeafe; color: #1e40af; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div>
+                    <h1>Hello Admin</h1>
+                    <p class="text-muted">Institutional oversight and pedagogical control hub.</p>
+                </div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <div class="admin-stats">
+                <div class="stat-card" onclick="location.href='admin-students.html'"><span class="value" id="totalStudents">0</span><span class="label">Total Students</span></div>
+                <div class="stat-card" onclick="location.href='admin-exams.html'"><span class="value" id="totalExams">0</span><span class="label">Exams Created</span></div>
+                <div class="stat-card" onclick="location.href='admin-reports.html'"><span class="value" id="totalSubmissions">0</span><span class="label">Total Submissions</span></div>
+                <div class="stat-card" onclick="location.href='admin-analytics.html'"><span class="value" id="passRate">0%</span><span class="label">Pass Rate</span></div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div>
+                    <section class="dash-section">
+                        <h3>Recent Student Submissions</h3>
+                        <div style="margin-top: 1.5rem;">
+                            <div class="list-item">
+                                <div><strong>Keerthi</strong><p class="text-muted" style="font-size: 0.8rem;">Python Advanced • 92%</p></div>
+                                <span class="tag tag-success">Validated</span>
+                            </div>
+                            <div class="list-item">
+                                <div><strong>Ramu</strong><p class="text-muted" style="font-size: 0.8rem;">Data Structures • 85%</p></div>
+                                <span class="tag tag-success">Validated</span>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="dash-section">
+                        <h3>Upcoming Institutional Exams</h3>
+                        <div style="margin-top: 1.5rem;">
+                            <div class="list-item">
+                                <div><strong>Cloud Architecture</strong><p class="text-muted" style="font-size: 0.8rem;">Nov 18, 10:00 AM</p></div>
+                                <span class="tag tag-info">Scheduled</span>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <aside>
+                    <section class="dash-section">
+                        <h3>Admin Actions</h3>
+                        <div style="margin-top: 1.5rem;">
+                            <div style="padding: 1rem; border-left: 3px solid var(--primary); background: var(--bg-main); font-size: 0.85rem; margin-bottom: 1rem;">
+                                <strong>Exam Published:</strong> Python Core
+                                <p class="text-muted" style="font-size: 0.7rem;">2 hours ago</p>
+                            </div>
+                            <div style="padding: 1rem; border-left: 3px solid #10b981; background: var(--bg-main); font-size: 0.85rem;">
+                                <strong>System Audit:</strong> Completed
+                                <p class="text-muted" style="font-size: 0.7rem;">5 hours ago</p>
+                            </div>
+                        </div>
+                    </section>
+                </aside>
+            </div>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+    <script>
+        async function fetchStats() {
+            try {
+                const res = await fetch(`${window.API_URL}/admin/stats`, {
+                    headers: { 'Authorization': `Bearer ${window.AUTH_TOKEN}` }
+                });
+                if (res.ok) {
+                    const data = await res.json();
+                    document.getElementById('totalStudents').textContent = data.totalStudents.toLocaleString();
+                    document.getElementById('totalExams').textContent = data.totalExams;
+                    document.getElementById('totalSubmissions').textContent = data.totalSubmissions.toLocaleString();
+                    document.getElementById('passRate').textContent = data.passRate;
+                }
+            } catch (err) { console.error('Connectivity Error:', err); }
+        }
+        fetchStats();
+    </script>
+</body>
+</html>

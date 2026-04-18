@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .auth-container { width: 440px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .auth-header { text-align: center; margin-bottom: 3rem; }
+        .auth-header h1 { font-size: 2.25rem; font-weight: 800; color: var(--text-main); }
+        
+        .auth-card { background: var(--bg-card); padding: 4rem; border-radius: 32px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); }
+        
+        .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; background: var(--bg-main); padding: 0.4rem; border-radius: 12px; border: 1px solid var(--border); }
+        .auth-tab { flex: 1; padding: 0.75rem; text-align: center; color: var(--text-muted); font-weight: 700; cursor: pointer; border-radius: 10px; font-size: 0.9rem; transition: 0.2s; }
+        .auth-tab.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        .form-group { margin-bottom: 2rem; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem; text-transform: uppercase; letter-spacing: 0.05em; }
+        .form-input { width: 100%; padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-family: inherit; transition: 0.2s; outline: none; }
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" class="btn" style="position: absolute; top: 2rem; right: 2rem; z-index: 100;">🌙</button>
+
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="logo" style="font-size: 3rem; margin-bottom: 1rem;">Campus Pro</h1>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <div class="auth-tab" onclick="location.href='login.html'">Login Hub</div>
+                <div class="auth-tab active" onclick="location.href='signup.html'">New Registration</div>
+            </div>
+
+            <form id="studentSignup">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="regName" class="form-input" placeholder="Gayathri S." required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Student Email</label>
+                    <input type="email" id="regEmail" class="form-input" placeholder="name@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Create Password</label>
+                    <input type="password" id="regPass" class="form-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1.25rem;">Create Account</button>
+            </form>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: none; font-weight: 600;">&larr; Return to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        document.getElementById('studentSignup').addEventListener('submit', (e) => {
+            e.preventDefault();
+            localStorage.setItem('userRole', 'student');
+            localStorage.setItem('userName', document.getElementById('regName').value);
+            localStorage.setItem('userEmail', document.getElementById('regEmail').value);
+            alert('Student Profile Initialized. Welcome to Campus Pro!');
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>

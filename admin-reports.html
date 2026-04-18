@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Results and Reports | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .report-section { background: var(--bg-card); padding: 3rem; border-radius: 24px; border: 1px solid var(--border); margin-bottom: 2.5rem; }
+        .report-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; }
+        .report-card { background: var(--bg-main); padding: 2rem; border-radius: 16px; border: 1px solid var(--border); text-align: center; transition: 0.2s; cursor: pointer; }
+        .report-card:hover { border-color: var(--primary); transform: translateY(-5px); }
+        .report-card i { font-size: 2rem; color: var(--primary); display: block; margin-bottom: 1rem; }
+        
+        .result-table { width: 100%; border-collapse: collapse; margin-top: 2rem; }
+        .result-table th { text-align: left; padding: 1rem; background: var(--bg-main); color: var(--text-muted); font-size: 0.75rem; text-transform: uppercase; font-weight: 800; }
+        .result-table td { padding: 1.5rem 1rem; border-bottom: 1px solid var(--border); }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Results and Reports</h1><p class="text-muted">High-fidelity pedagogical evaluation data and institutional reporting.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <section class="report-section">
+                <h3>Institutional Reporting Bureau</h3>
+                <div class="report-grid">
+                    <div class="report-card" onclick="alert('Downloading Institutional PDF Report...')">
+                        <span style="font-size: 1.5rem;">📄</span>
+                        <strong style="display: block; margin-top: 1rem;">Global Performance PDF</strong>
+                    </div>
+                    <div class="report-card" onclick="alert('Exporting Global Dataset to Excel...')">
+                        <span style="font-size: 1.5rem;">📊</span>
+                        <strong style="display: block; margin-top: 1rem;">Cohort Analytics Excel</strong>
+                    </div>
+                    <div class="report-card" onclick="location.href='leaderboard.html'">
+                        <span style="font-size: 1.5rem;">🏆</span>
+                        <strong style="display: block; margin-top: 1rem;">View Leaderboard</strong>
+                    </div>
+                </div>
+            </section>
+
+            <section class="report-section">
+                <h3>Individual Submission Audit</h3>
+                <table class="result-table">
+                    <thead><tr><th>Student</th><th>Exam</th><th>Score</th><th>Actions</th></tr></thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Keerthi</strong></td>
+                            <td>Python Advanced</td>
+                            <td>92%</td>
+                            <td><button class="btn" style="padding: 0.4rem 1rem; font-size: 0.75rem;" onclick="alert('Opening Answer Sheet Preview...')">View Answer Sheet</button></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Ramu</strong></td>
+                            <td>Data Structures</td>
+                            <td>85%</td>
+                            <td><button class="btn" style="padding: 0.4rem 1rem; font-size: 0.75rem;" onclick="alert('Opening Answer Sheet Preview...')">View Answer Sheet</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

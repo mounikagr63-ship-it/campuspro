@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Session | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .exam-layout { display: grid; grid-template-columns: 1fr 340px; gap: 2.5rem; padding: 3rem; max-width: 1500px; margin: 0 auto; min-height: 100vh; }
+        .question-area { background: var(--bg-card); padding: 4rem; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); position: relative; }
+        .timer-strip { position: sticky; top: 0; background: var(--primary); color: white; padding: 1.25rem; text-align: center; font-weight: 800; border-radius: 16px; margin-bottom: 3rem; z-index: 10; font-family: monospace; font-size: 1.8rem; }
+        .nav-controls { display: flex; justify-content: space-between; margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 2.5rem; }
+        .q-palette { background: var(--bg-card); padding: 2.5rem; border-radius: 24px; border: 1px solid var(--border); height: fit-content; position: sticky; top: 2.5rem; }
+        .palette-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; margin-top: 2rem; }
+        .p-btn { width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; font-weight: 700; cursor: pointer; transition: 0.2s; background: var(--bg-main); color: var(--text-main); }
+        .p-btn.answered { background: var(--primary); color: white; border-color: var(--primary); }
+        .p-btn.active { border: 3px solid var(--primary); color: var(--primary); }
+        .code-editor { width: 100%; height: 400px; background: #0f172a; color: #e2e8f0; padding: 2rem; font-family: 'Fira Code', monospace; font-size: 14px; border-radius: 16px; border: 1px solid #334155; outline: none; margin-top: 2rem; resize: none; overflow: auto; }
+        .mcq-option { display: block; padding: 1.25rem 2rem; background: var(--bg-main); border: 1px solid var(--border); border-radius: 12px; margin-top: 1rem; cursor: pointer; transition: 0.2s; color: var(--text-main); }
+        .mcq-option:hover { border-color: var(--primary); }
+        .mcq-option.selected { background: var(--primary-light); border-color: var(--primary); color: var(--primary); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <div class="exam-layout">
+        <main>
+            <div class="timer-strip" id="examTimer">60:00</div>
+            <div class="question-area">
+                <div id="questionView">
+                    <span class="tag" style="margin-bottom: 1.5rem; display: inline-block; background: var(--primary-light); color: var(--primary); padding: 0.4rem 1rem; border-radius: 8px; font-weight: 700; font-size: 0.75rem;" id="qIndexLabel">QUESTION 1</span>
+                    <h2 id="qText" style="margin-bottom: 2.5rem; font-size: 1.5rem; line-height: 1.4;">Initialize sequence...</h2>
+                    <div id="optionsContainer"></div>
+                </div>
+                <div class="nav-controls">
+                    <button class="btn" id="prevBtn" onclick="changeQ(-1)">← Previous</button>
+                    <button class="btn btn-primary" style="background: #10b981;" onclick="submitFinal()">Submit Assessment</button>
+                    <button class="btn" id="nextBtn" onclick="changeQ(1)">Next Question →</button>
+                </div>
+            </div>
+        </main>
+        <aside class="q-palette">
+            <h3 style="font-size: 1.1rem; font-weight: 800;">Question Map</h3>
+            <div class="palette-grid" id="paletteGrid"></div>
+        </aside>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        const examId = new URLSearchParams(window.location.search).get('id') || 'python';
+        let currentIndex = 0;
+        let questions = [];
+        let answers = localStorage.getItem(`answers_${examId}`) ? JSON.parse(localStorage.getItem(`answers_${examId}`)) : {};
+
+        const REPOSITORY = {
+            python: [
+                { id: 1, text: "Which PEP defines the official coding style for Python?", options: ["PEP 8", "PEP 20", "PEP 484", "PEP 257"], type: "MCQ" },
+                { id: 2, text: "What is the output of 'print(0.1 + 0.2 == 0.3)' in Python?", options: ["True", "False", "Error", "None"], type: "MCQ" },
+                { id: 3, text: "Which keyword is used for defining asynchronous functions?", options: ["async", "await", "defer", "yield"], type: "MCQ" },
+                { id: 4, text: "What does the 'with' statement primarily handle?", options: ["Concurrency", "Context Management", "Recursion", "Iterators"], type: "MCQ" },
+                { id: 5, text: "Identify the mutable data type.", options: ["Tuple", "String", "List", "FrozenSet"], type: "MCQ" },
+                { id: 6, text: "What is a 'decorator' in Python?", options: ["A GUI element", "A function that modifies another function", "A syntax for class inheritance", "A memory management tool"], type: "MCQ" },
+                { id: 7, text: "Which built-in function returns the unique identity of an object?", options: ["id()", "ref()", "hex()", "hash()"], type: "MCQ" },
+                { id: 8, text: "Difference between 'is' and '=='?", options: ["Value vs Identity", "Identity vs Value", "No difference", "Memory vs Speed"], type: "MCQ" },
+                { id: 9, text: "What is __init__ in Python classes?", options: ["Destructor", "Constructor", "Abstract Method", "Static Method"], type: "MCQ" },
+                { id: 10, text: "How do you start a subprocess in Python?", options: ["os.run()", "subprocess.call()", "sys.start()", "thread.spawn()"], type: "MCQ" },
+                { id: 11, text: "What is the purpose of 'sys.path'?", options: ["System environment variables", "Search paths for modules", "Processor architecture", "File system root"], type: "MCQ" },
+                { id: 12, text: "Which module is used for complex regular expressions?", options: ["regex", "re", "scan", "match"], type: "MCQ" },
+                { id: 13, text: "Explain Python's GIL (Global Interpreter Lock).", options: ["Thread safety mechanism", "Memory allocation tool", "Network protocol", "Database connector"], type: "MCQ" },
+                { id: 14, text: "What is 'monkey patching'?", options: ["A performance fix", "Dynamic modification of a class at runtime", "A security vulnerability", "Debugging technique"], type: "MCQ" },
+                { id: 15, text: "Which structure represents a LIFO stack?", options: ["Queue", "List", "Set", "Dictionary"], type: "MCQ" },
+                { id: 16, text: "The '*' operator in function arguments signifies?", options: ["Pointers", "Variable-length positional arguments", "Keyword-only arguments", "Dereferencing"], type: "MCQ" },
+                { id: 17, text: "What is a 'generator'?", options: ["An object factory", "An iterator that produces values on-the-fly", "A multi-threading tool", "A script compiler"], type: "MCQ" },
+                { id: 18, text: "Which collection type handles key-value pairs?", options: ["Set", "List", "Dict", "Tuple"], type: "MCQ" },
+                { id: 19, text: "CODING: Write a Python function to find the N-th Fibonacci number using recursion.", type: "CODING" },
+                { id: 20, text: "CODING: Write a function to check if a binary tree is symmetric.", type: "CODING" }
+            ],
+            js: Array.from({length: 30}, (_, i) => ({
+                id: i+1,
+                text: `Data Structures Inquiry Node #${i+1}: Identify the Big O complexity of ${["Binary Search", "Quicksort", "Bubble Sort", "Hash Map lookup"][i%4]}.`,
+                options: ["O(1)", "O(log n)", "O(n)", "O(n log n)"],
+                type: "MCQ"
+            }))
+        };
+
+        function initExam() {
+            questions = REPOSITORY[examId] || REPOSITORY.python;
+            renderPalette();
+            renderQuestion();
+            startTimer(3600);
+        }
+
+        function renderPalette() {
+            const grid = document.getElementById('paletteGrid');
+            grid.innerHTML = '';
+            questions.forEach((q, i) => {
+                const btn = document.createElement('div');
+                btn.className = `p-btn ${i === currentIndex ? 'active' : ''} ${answers[i] ? 'answered' : ''}`;
+                btn.textContent = i + 1;
+                btn.onclick = () => { currentIndex = i; renderQuestion(); renderPalette(); };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion() {
+            const q = questions[currentIndex];
+            document.getElementById('qIndexLabel').textContent = `QUESTION ${currentIndex + 1} OF ${questions.length}`;
+            document.getElementById('qText').textContent = q.text;
+            const container = document.getElementById('optionsContainer');
+            container.innerHTML = '';
+
+            if (q.type === 'CODING') {
+                container.innerHTML = `<textarea class="code-editor" id="codeArea" placeholder="Enter logic sequence here..."></textarea>`;
+                const area = document.getElementById('codeArea');
+                area.value = answers[currentIndex] || '';
+                area.oninput = () => { answers[currentIndex] = area.value; localStorage.setItem(`answers_${examId}`, JSON.stringify(answers)); renderPalette(); };
+            } else {
+                q.options.forEach((opt, idx) => {
+                    const el = document.createElement('div');
+                    el.className = `mcq-option ${answers[currentIndex] === opt ? 'selected' : ''}`;
+                    el.textContent = opt;
+                    el.onclick = () => { answers[currentIndex] = opt; localStorage.setItem(`answers_${examId}`, JSON.stringify(answers)); renderQuestion(); renderPalette(); };
+                    container.appendChild(el);
+                });
+            }
+            document.getElementById('prevBtn').disabled = currentIndex === 0;
+            document.getElementById('nextBtn').disabled = currentIndex === questions.length - 1;
+        }
+
+        function changeQ(dir) {
+            currentIndex = Math.max(0, Math.min(questions.length - 1, currentIndex + dir));
+            renderQuestion();
+            renderPalette();
+        }
+
+        function startTimer(seconds) {
+            const timerEl = document.getElementById('examTimer');
+            const countdown = setInterval(() => {
+                seconds--;
+                const m = Math.floor(seconds / 60);
+                const s = seconds % 60;
+                timerEl.textContent = `${m.toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                if (seconds <= 0) { clearInterval(countdown); submitFinal(); }
+            }, 1000);
+        }
+
+        function submitFinal() {
+            if (confirm("Terminate assessment session and submit final answers?")) {
+                localStorage.removeItem(`answers_${examId}`);
+                window.location.href = 'results.html';
+            }
+        }
+        initExam();
+    </script>
+</body>
+</html>

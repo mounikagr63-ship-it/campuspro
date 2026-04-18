@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem; }
+        .stat-card { background: var(--bg-card); padding: 2rem; border-radius: 20px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); cursor: pointer; transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); border-color: var(--primary); }
+        .stat-card .value { font-size: 2.5rem; font-weight: 800; color: var(--primary); display: block; }
+        .stat-card .label { color: var(--text-muted); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-top: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div>
+                    <h1 id="userGreeting">Welcome back</h1>
+                    <p class="text-muted">Your institutional performance and evaluation hub.</p>
+                </div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card" onclick="location.href='results.html'">
+                    <span class="value" id="examsAttempted">24</span>
+                    <span class="label">Exams Attempted</span>
+                </div>
+                <div class="stat-card" onclick="location.href='results.html'">
+                    <span class="value" id="avgScore">92%</span>
+                    <span class="label">Average Score</span>
+                </div>
+                <div class="stat-card" onclick="location.href='leaderboard.html'">
+                    <span class="value" id="globalRank">#2</span>
+                    <span class="label">Global Rank</span>
+                </div>
+            </div>
+
+            <div class="card" style="margin-top: 2rem;">
+                <h3>Upcoming Assessments</h3>
+                <div style="margin-top: 2rem;">
+                    <button class="btn btn-primary" onclick="location.href='available-exams.html'">View All Exams</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+    <script>
+        const name = localStorage.getItem('userName') || 'Student';
+        document.getElementById('userGreeting').textContent = `Hello, ${name}`;
+    </script>
+</body>
+</html>

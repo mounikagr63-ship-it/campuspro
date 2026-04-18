@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Exam | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        .form-section { background: var(--bg-card); padding: 3rem; border-radius: 24px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); margin-bottom: 2.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.5rem; }
+        .form-input { width: 100%; padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-family: inherit; }
+        .question-node { background: var(--bg-main); padding: 1.5rem; border-radius: 16px; margin-bottom: 1rem; border: 1px solid var(--border); border-left: 4px solid var(--primary); }
+    </style>
+</head>
+<body>
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <a href="#" class="logo">Campus Pro</a>
+            <ul class="nav-sidebar"></ul>
+        </aside>
+
+        <main class="main-content">
+            <header style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 4rem;">
+                <div><h1>Exam Configuration</h1><p class="text-muted">Set parameters and add questions to your assessment node.</p></div>
+                <button id="theme-toggle" class="btn">🌙</button>
+            </header>
+
+            <form onsubmit="alert('Exam lifecycle initiated! Assessment node published.'); location.href='admin-exams.html'; return false;">
+                <div class="form-section">
+                    <h3>Basic Identity</h3>
+                    <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 1.5rem; margin-top: 2.5rem;">
+                        <div class="form-group"><label>Exam Title</label><input type="text" class="form-input" placeholder="e.g., Python Advanced Assessment" required></div>
+                        <div class="form-group"><label>Authorized Duration (Mins)</label><input type="number" class="form-input" placeholder="60" required></div>
+                        <div class="form-group"><label>Passing Threshold (%)</label><input type="number" class="form-input" placeholder="40" required></div>
+                        <div class="form-group"><label>Institutional Schedule</label><input type="datetime-local" class="form-input" required></div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                        <h3>Question Architecture</h3>
+                        <div style="display: flex; gap: 1rem;">
+                            <button type="button" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="addNode('MCQ')">+ Add MCQ</button>
+                            <button type="button" class="btn" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="addNode('CODING')">+ Add Coding</button>
+                        </div>
+                    </div>
+                    
+                    <div id="nodesContainer">
+                        <div class="question-node">
+                            <strong>Node 1: Identify the algorithmic complexity of Binary Search. (MCQ)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1.5rem; margin-top: 2rem;">
+                    <button type="submit" class="btn btn-primary" style="padding: 1.25rem 3.5rem;">Initialize & Publish</button>
+                    <a href="admin-exams.html" class="btn">Cancel Configuration</a>
+                </div>
+            </form>
+        </main>
+    </div>
+
+    <script src="security.js"></script>
+    <script src="theme.js"></script>
+    <script>
+        let nodeCount = 1;
+        function addNode(type) {
+            nodeCount++;
+            const container = document.getElementById('nodesContainer');
+            const node = document.createElement('div');
+            node.className = 'question-node';
+            node.innerHTML = `<strong>Node ${nodeCount}: Custom ${type} logic initialized.</strong><p class="text-muted" style="font-size: 0.8rem; margin-top: 0.5rem;">Configure parameters in expanded view.</p>`;
+            container.appendChild(node);
+        }
+    </script>
+</body>
+</html>

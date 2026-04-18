@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Entrance | Campus Pro</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { height: 100vh; display: flex; align-items: center; justify-content: center; margin: 0; }
+        .auth-container { width: 440px; animation: slideUp 0.6s cubic-bezier(0.16, 1, 0.3, 1); position: relative; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .auth-header { text-align: center; margin-bottom: 3rem; }
+        .auth-header h1 { font-size: 2.25rem; font-weight: 800; color: var(--text-main); }
+        
+        .auth-card { background: var(--bg-card); padding: 4rem; border-radius: 32px; border: 1px solid var(--border); box-shadow: var(--shadow-soft); }
+        
+        .auth-tabs { display: flex; gap: 0.5rem; margin-bottom: 2.5rem; background: var(--bg-main); padding: 0.4rem; border-radius: 12px; border: 1px solid var(--border); }
+        .auth-tab { flex: 1; padding: 0.75rem; text-align: center; color: var(--text-muted); font-weight: 700; cursor: pointer; border-radius: 10px; font-size: 0.9rem; transition: 0.2s; }
+        .auth-tab.active { background: var(--bg-card); color: var(--primary); box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        
+        .form-group { margin-bottom: 2rem; }
+        .form-label { display: block; font-size: 0.85rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 0.75rem; letter-spacing: 0.05em; }
+        
+        .password-wrapper { position: relative; width: 100%; }
+        .toggle-password { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: var(--text-muted); font-size: 1.2rem; display: flex; align-items: center; justify-content: center; padding: 0.5rem; }
+        
+        .form-input { width: 100%; padding: 1.1rem; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-main); color: var(--text-main); font-family: inherit; transition: 0.2s; outline: none; }
+        .form-input:focus { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light); }
+        
+        .remember-section { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 2rem; color: var(--text-muted); font-size: 0.9rem; cursor: pointer; }
+        .remember-section input { width: 18px; height: 18px; cursor: pointer; accent-color: var(--primary); }
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" class="btn" style="position: absolute; top: 2rem; right: 2rem; z-index: 100;">🌙</button>
+    
+    <div class="auth-container">
+        <div class="auth-header">
+            <h1 class="logo" style="font-size: 3rem; margin-bottom: 1rem;">Campus Pro</h1>
+        </div>
+
+        <div class="auth-card">
+            <div class="auth-tabs">
+                <div class="auth-tab active" onclick="location.href='login.html'">Login Hub</div>
+                <div class="auth-tab" onclick="location.href='signup.html'">New Registration</div>
+            </div>
+
+            <form id="studentLogin">
+                <div class="form-group">
+                    <label class="form-label">Student Email</label>
+                    <input type="email" id="logEmail" class="form-input" placeholder="id@university.edu" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Security Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="logPass" class="form-input" placeholder="••••••••" required>
+                        <button type="button" class="toggle-password" id="eyeIcon">👁️</button>
+                    </div>
+                </div>
+
+                <label class="remember-section">
+                    <input type="checkbox" id="rememberMe">
+                    <span>Remember this device</span>
+                </label>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 1.25rem;">Enter Assessment Hub</button>
+            </form>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="index.html" style="color: var(--text-muted); font-size: 0.9rem; text-decoration: none; font-weight: 600;">&larr; Return to Home</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="theme.js"></script>
+    <script>
+        // Password Visibility Toggle
+        const eyeIcon = document.getElementById('eyeIcon');
+        const passInput = document.getElementById('logPass');
+        
+        eyeIcon.addEventListener('click', () => {
+            const type = passInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passInput.setAttribute('type', type);
+            eyeIcon.textContent = type === 'password' ? '👁️' : '🔒';
+        });
+
+        // Login Handling
+        document.getElementById('studentLogin').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('logEmail').value;
+            const remember = document.getElementById('rememberMe').checked;
+            
+            localStorage.setItem('userRole', 'student');
+            localStorage.setItem('userName', email.split('@')[0]);
+            localStorage.setItem('userEmail', email);
+            
+            if (remember) {
+                localStorage.setItem('rememberedUser', email);
+            } else {
+                localStorage.removeItem('rememberedUser');
+            }
+            
+            window.location.href = 'dashboard.html';
+        });
+
+        // Auto-fill if remembered
+        window.addEventListener('load', () => {
+            const remembered = localStorage.getItem('rememberedUser');
+            if (remembered) {
+                document.getElementById('logEmail').value = remembered;
+                document.getElementById('rememberMe').checked = true;
+            }
+        });
+    </script>
+</body>
+</html>
